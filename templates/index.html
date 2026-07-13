@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    {% if partidos %}
+        <h1 id="fecha" class="fecha"></h1>
+        
+        {% for partido in partidos %}
+            
+            <div class="card {{ partido.status_class }}">
+                <div class="match">
+                    <div class="team-left">
+                        <img src="{{ partido.logolocal }}" class="flag">
+                        <h2>{{ partido.local }}</h2>
+                    </div>
+                    <div class="score">
+                        {% if partido.gollocal != "" %}
+                            <h2>{{ partido.gollocal }} - {{ partido.golvisita }} </h2>
+                        {% else %}
+                            <h2>{{ partido.date }}</h2>
+                        {% endif %}
+
+                        <span class="{{ partido.status_class }}">
+                            {{ partido.status }}
+                        </span>
+                        
+                    </div>
+                    <div class="team-right">
+                        <h2>{{ partido.visita }}</h2>
+                        <img src="{{ partido.logovisita }}" class="flag">
+                    </div>
+        
+                </div>
+            </div>
+        {% endfor %}
+        
+    {% else  %}
+            <p class="nonematch">No hay partidos programados para hoy</p>
+    {% endif %}
+
+
+    <h1>Próximos partidos</h1>
+
+    {% if tom %}
+
+        
+        {% for partido in tom %}
+            
+            <div class="card {{ partido.status_class }}">
+                <div class="match">
+                    <div class="team-left">
+                        <img src="{{ partido.logolocal }}" class="flag">
+                        <h2>{{ partido.local }}</h2>
+                    </div>
+                    <div class="score">
+                        {% if partido.gollocal != "" %}
+                            <h2>{{ partido.gollocal }} - {{ partido.golvisita }} </h2>
+                        {% else %}
+                            <h2>{{ partido.date }}</h2>
+                        {% endif %}
+
+                        <span class="{{ partido.status_class }}">
+                            {{ partido.status }}
+                        </span>
+                        
+                    </div>
+                    <div class="team-right">
+                        <h2>{{ partido.visita }}</h2>
+                        <img src="{{ partido.logovisita }}" class="flag">
+                    </div>
+        
+                </div>
+            </div>
+        {% endfor %}
+        
+    {% else  %}
+            <p class="nonematch">No hay partidos programados para mañana</p>
+    {% endif %}
+
+{% endblock %}

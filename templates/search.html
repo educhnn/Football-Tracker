@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+    <form class="search-from">
+        <input type="date" name="date" class="date-input">
+        <button type="submit" class="search-btn"> Buscar </button>
+    </form>
+
+    
+    
+    {% if partidos %}
+
+        {% for partido in partidos %}
+            
+            <div class="card {{ partido.status_class }}">
+                <div class="match">
+                    <div class="team-left">
+                        <img src="{{ partido.logolocal }}" class="flag">
+                        <h2>{{ partido.local }}</h2>
+                    </div>
+                    <div class="score">
+                        {% if partido.gollocal != "" %}
+                            <h2>{{ partido.gollocal }} - {{ partido.golvisita }} </h2>
+                        {% else %}
+                            <h2>{{ partido.date }}</h2>
+                        {% endif %}
+
+                        <span class="{{ partido.status_class }}">
+                            {{ partido.status }}
+                        </span>
+                        
+                    </div>
+                    <div class="team-right">
+                        <h2>{{ partido.visita }}</h2>
+                        <img src="{{ partido.logovisita }}" class="flag">
+                    </div>
+        
+                </div>
+            </div>
+        {% endfor %}
+    {% elif date_string  == None  or date_string == "" %}
+            <h1>Introduzca una fecha</h1>
+
+
+    {% else  %}
+            <p class="nonematch">No hay partidos programados para el {{ date_string }}</p>
+    {% endif %}
+
+{% endblock %}
