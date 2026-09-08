@@ -4,8 +4,7 @@ import os
 load_dotenv()
 
 #URL DE LA API Y LA APIKEY
-URL = "https://api.football-data.org/v4/competitions/2000/matches"
-
+URL = f"http://api.football-data.org/v4/matches"
 HEADERS = {
     'X-Auth-Token': os.getenv("API_KEY")
 }

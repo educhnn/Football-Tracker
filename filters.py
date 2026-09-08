@@ -13,6 +13,9 @@ def filter_by_date(matches, date, zona):
     if isinstance(date,str):
         date = date_utc(date)
 
+    if date is None:
+        return lista
+
     for partido in matches:
         dt_local =  to_local(partido["utcDate"], zona)
 
@@ -23,10 +26,15 @@ def filter_by_date(matches, date, zona):
 
 #Transforma una fecha en string a datetime
 def date_utc(date_string):
-    if date_string == "":
-        return ""
-
-    return datetime.fromisoformat(date_string).date()
+    if not date_string:
+        return None
+    try:
+        return datetime.strptime(date_string, "%Y-%m-%d").date()
+    except ValueError:
+        try:
+            return datetime.fromisoformat(date_string).date()
+        except ValueError:
+            return None
 
 
 

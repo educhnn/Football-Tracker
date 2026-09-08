@@ -20,9 +20,12 @@ def specific_day(zona, date, matches):
 def lives_matches(matches):
     lista = []
 
+    if not matches:
+        return lista
+
     for match in matches:
         if match["status"] in ["LIVE","IN_PLAY", "PAUSED"]:
-            lista.append(f"{format_score(match)} - {match_status(match["status"])}")     
+            lista.append(f"{format_score(match, zona)} - {match_status(match["status"])}")
         elif match["status"] in ["FINISHED", "POSTPONED", "SUSPENDED", "CANCELLED", "TIMED","SCHEDULED  "]:
             continue
         else:

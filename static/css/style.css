@@ -84,22 +84,31 @@ body{
 }
 
 .match{
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    
+    gap: 100px;
 }
 
-.team-left,
+
+.team-left{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
 .team-right{
     display: flex;
     align-items: center;
-    gap: 10px;
-    
+    justify-content: flex-end;
+    gap: 12px;
+    text-align: right;
 }
 
 .score{
     text-align: center;
+    white-space: nowrap;
 }
 
 .score span{

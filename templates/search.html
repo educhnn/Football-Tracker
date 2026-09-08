@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
     <form class="search-from">
-        <input type="date" name="date" class="date-input">
+        <input type="date" name="date" class="date-input" value="{{ date_string or '' }}" required>
         <button type="submit" class="search-btn"> Buscar </button>
     </form>
 

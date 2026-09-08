@@ -13,17 +13,24 @@ def format_score(partido, zonedata):
     if golvisita is None:    
         golvisita = ""
 
+    equipo_local = partido.get("homeTeam", {})
+    equipo_visita = partido.get("awayTeam", {})
+
+    nombre_local = equipo_local.get("shortName", "") or "Por definir"
+    nombre_visita = equipo_visita.get("shortName", "") or "Por definir"
+
     return {
-    "local": partido["homeTeam"]["shortName"],
-    "visita": partido["awayTeam"]["shortName"], 
+    "local": nombre_local,
+    "visita": nombre_visita,
 
     "gollocal": gollocal,
     "golvisita": golvisita,
 
-    "logolocal": partido["homeTeam"]["crest"],
-    "logovisita": partido["awayTeam"]["crest"],
+    "logolocal": equipo_local.get("crest") or "/static/img/default-crest.png",
+    "logovisita": equipo_visita.get("crest") or "/static/img/default-crest.png",
 
-    "date": to_local(partido["utcDate"], zonedata).strftime("%H:%M"),
+    "date": to_local(partido["utcDate"], zonedata).strftime("%d-%b-%y"),
+    "time": to_local(partido["utcDate"], zonedata).strftime("%H:%M"),
 
     "status": estado["text"],
     "status_class": estado["class"]

@@ -6,7 +6,7 @@
         <h1 id="fecha" class="fecha"></h1>
         
         {% for partido in partidos %}
-            
+
             <div class="card {{ partido.status_class }}">
                 <div class="match">
                     <div class="team-left">
@@ -17,7 +17,9 @@
                         {% if partido.gollocal != "" %}
                             <h2>{{ partido.gollocal }} - {{ partido.golvisita }} </h2>
                         {% else %}
+                            <h2>{{ partido.time }}</h2>
                             <h2>{{ partido.date }}</h2>
+
                         {% endif %}
 
                         <span class="{{ partido.status_class }}">
@@ -39,7 +41,7 @@
     {% endif %}
 
 
-    <h1>Próximos partidos</h1>
+    <h1 class="fecha">Próximos partidos</h1>
 
     {% if tom %}
 
@@ -56,6 +58,7 @@
                         {% if partido.gollocal != "" %}
                             <h2>{{ partido.gollocal }} - {{ partido.golvisita }} </h2>
                         {% else %}
+                            <h2>{{ partido.time }}</h2>
                             <h2>{{ partido.date }}</h2>
                         {% endif %}
 
